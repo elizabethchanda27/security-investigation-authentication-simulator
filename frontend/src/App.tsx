@@ -2,14 +2,16 @@ import { useEffect, useState } from "react";
 import { Briefing } from "./Briefing";
 import { Compare } from "./Compare";
 import { Lab } from "./Lab";
+import { History } from "./History";
 import { DEFAULT_SETTINGS, type Settings } from "./types";
 
-type View = "briefing" | "lab" | "compare";
+type View = "briefing" | "lab" | "compare" | "history";
 
 const VIEWS: { id: View; label: string }[] = [
   { id: "briefing", label: "Briefing" },
   { id: "lab", label: "Attack lab" },
   { id: "compare", label: "Comparison" },
+  { id: "history", label: "History" }
 ];
 
 export function App() {
@@ -21,6 +23,7 @@ export function App() {
       briefing: "Briefing · Login Defense Lab",
       lab: "Attack lab · Login Defense Lab",
       compare: "Comparison · Login Defense Lab",
+      history: "History · Login Defense Lab"
     };
     document.title = titles[view];
   }, [view]);
@@ -55,6 +58,7 @@ export function App() {
         {view === "compare" ? (
           <Compare settings={settings} onChange={setSettings} />
         ) : null}
+        {view === "history" ? <History /> : null}
       </main>
 
       <footer>
